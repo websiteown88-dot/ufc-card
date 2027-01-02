@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>歲末年終卡牌活動｜最大獎7-11 1000元禮券</title>
-<meta name="description" content="UFC GYM Taiwan｜輸入手機號碼，按住卡牌就能抽。">
+<meta name="description" content="UFC GYM Taiwan 非會員活動｜輸入手機號碼，按住卡牌就能抽。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UFC GYM Taiwan">
-<meta property="og:title" content="歲末年終卡牌活動｜最大獎7-11 1000元禮券">
-<meta property="og:description" content="UFC GYM Taiwan｜輸入手機號碼，按住卡牌就能抽。">
+<meta property="og:title" content="馬上點選｜最大獎7-11 1000元禮券">
+<meta property="og:description" content="UFC GYM Taiwan 非會員活動｜輸入手機號碼，按住卡牌就能抽。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&display=swap" media="print" onload="this.media='all'">
 <style>
 /* 版面：UFC GYM 黑＋品牌紅 #d20a0a；八角籠、擂台聚光燈、冠軍腰帶金（禮券），中央一張斜放的卡 */
@@ -228,6 +228,10 @@ h2.cov{position:relative;z-index:2}.fan .ray{opacity:.3}.fc .ft{color:#fff;backg
 .tk-seal{font-size:14px;font-style:italic}
 @media (max-width:350px){.brand span{display:none}.tk-seal{width:38px;height:38px;font-size:11.5px;right:10px;top:8px}.card.g1000 .nm,.card.g500 .nm{font-size:23px}}
 @media (max-height:640px){.fan{height:19em;margin-top:10px}.fan .halo{width:18.5em;height:18.5em;margin:-9.25em 0 0 -9.25em}.cage{width:270px;height:270px}.hl.big .lg{width:176px;height:62px}}
+.nonm{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 0;font-size:13.5px;color:#e6e6ea}.nonm b{background:var(--red);color:#fff;padding:3px 10px;border-radius:6px;letter-spacing:1px}
+.sv{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f4f4f6;border-top:1.5px dashed var(--red);text-align:left}
+.sv i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;font:800 20px/42px sans-serif;text-align:center}
+.sv div{min-width:0}.sv span,.sv em{display:block;font-size:12.5px;line-height:1.45;color:#5b5b63;font-style:normal}.sv b{display:block;font-size:20px;font-weight:900;line-height:1.3;color:#141416;overflow-wrap:anywhere}.sv small{font-size:13px;font-weight:700;color:#5b5b63;margin-left:6px}.sv.hide{display:none}
 </style>
 </head>
 <body>
@@ -285,6 +289,7 @@ h2.cov{position:relative;z-index:2}.fan .ray{opacity:.3}.fc .ft{color:#fff;backg
   <div class="panel">
     <div class="hl big" role="img" aria-label="UFC GYM Taiwan"><i class="lg"></i></div>
     <h2 class="cov"><span>抽卡牌活動</span></h2>
+    <div class="nonm"><b>非會員活動</b>現有會員不適用</div>
     <div class="fan" role="img" aria-label="限量獎項：7-11 禮券 1000 元、7-11 禮券 500 元">
       <div class="halo"></div><div class="ray"></div>
       <div class="fc b"><div><span class="sg"></span><span class="f7">7-11</span><span class="fm"><i>$</i>1000</span><span class="ft">1000元<small>限量禮券</small></span></div></div>
@@ -294,7 +299,7 @@ h2.cov{position:relative;z-index:2}.fan .ray{opacity:.3}.fc .ft{color:#fff;backg
     </div>
     <label class="inlbl" for="phoneIn">手機號碼</label>
     <input class="inp" id="phoneIn" placeholder="例如 0912345678" inputmode="numeric" maxlength="10" autocomplete="tel">
-    <div class="sub">每支手機號碼限抽一次・號碼僅用於兌換核對</div>
+    <div class="sub">每支手機號碼限抽一次・號碼用於兌換核對與活動聯繫</div>
     <div class="err" id="err"></div>
     <button class="btn" style="width:100%" id="startBtn">開始抽卡</button>
     <a href="#" class="link" data-terms>活動辦法與注意事項 ›</a>
@@ -322,6 +327,7 @@ h2.cov{position:relative;z-index:2}.fan .ray{opacity:.3}.fc .ft{color:#fff;backg
         <div><span>抽卡日</span><b id="tkAt"></b></div>
         <div><span>使用期限</span><b id="tkExp"></b></div>
       </div>
+      <div class="sv hide" id="sv"><i id="svI"></i><div><span>你的專屬兌換服務人員</span><b><span id="svN" style="display:inline;font:inherit;color:inherit"></span><small id="svE"></small></b><em>預約或到店時，請說要找這位</em></div></div>
     </div>
     <div class="keep" id="tkKeep">
       <div class="kh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg>請先截圖保存這個畫面</div>
@@ -356,6 +362,7 @@ const CONFIG = {
   keepSec: 8,            // 抽中後獎券至少停留幾秒才能關（提醒截圖）
   holdMs: 1000,          // 按住多久開卡（毫秒）
   terms: [
+    '本活動為非會員活動，限非會員參加；UFC GYM 現有會員不適用，兌換時由櫃檯核對。',
     '每支手機號碼限抽卡一次。',
     '獎項：7-11 禮券 1000 元、7-11 禮券 500 元（限量，送完為止）、場館 7 天使用、場館 5 天使用、一天場館使用、專項團課三堂／兩堂／乙堂任選、一堂任選團課、InBody 測量一次，依抽卡結果為準。',
     '7-11 禮券須由中獎人攜帶抽卡登記的手機，親自到 UFC GYM 櫃檯核對後領取。',
@@ -499,12 +506,12 @@ function doPlay(){ const ph=S.cur;
   }).finally(()=>{ playP=null }); return playP }
 function burst(){ busy=true; holding=false;
   if(CONFIG.api&&!S.pendingRec){ if(S.phones[S.cur]) return; say('好運集中中…','連線中，請稍候'); (playP||doPlay()).then(()=>{ if(S.pendingRec) burst() }); return }
-  let id, code, at, exp;
-  if(CONFIG.api){ const r=S.pendingRec; id=r.id; code=r.code; at=new Date(r.at); exp=new Date(r.exp) }
-  else { id=S.pending||pickResult(); code='UF-'+Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
+  let id, code, at, exp, sv=null;
+  if(CONFIG.api){ const r=S.pendingRec; id=r.id; code=r.code; sv=r.sv||null; at=new Date(r.at); exp=new Date(r.exp) }
+  else { sv=CONFIG.demoSv||null; id=S.pending||pickResult(); code='UF-'+Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
     at=new Date(); exp=new Date(at); exp.setDate(exp.getDate()+CONFIG.validDays) }
   const p=prizeOf(id);
-  S.phones[S.cur]={id,code,at:at.toISOString(),exp:exp.toISOString()}; S.pending=null; S.pendingRec=null; save();
+  S.phones[S.cur]={id,code,at:at.toISOString(),exp:exp.toISOString(),sv}; S.pending=null; S.pendingRec=null; save();
   const [x,y]=center();
   flash(.9,650); sfx.reveal(); buzz([80,40,160]);
   petals(x,y,110); motes(x,y,30,120);
@@ -519,6 +526,8 @@ let keepT=0;
 function openTicket(fresh){ const r=S.phones[S.cur];
   if(!r){ say('還沒有獎券','輸入手機號碼並抽卡後就會出現'); if(!S.cur) $('#intro').classList.remove('hide'); return }
   $('#tkKind').textContent=prizeOf(r.id).gift?'恭喜中獎':'免費體驗'; $('.tk-top span').textContent=prizeOf(r.id).gift?'禮券兌換券':'體驗兌換券'; $('#tkPrize').textContent=prizeOf(r.id).name;
+  const v=r.sv&&r.sv.n?r.sv:null; $('#sv').classList.toggle('hide',!v);   // 從業務連結抽的才有
+  if(v){ $('#svI').textContent=/^[\x00-\x7f]/.test(v.n)?v.n[0]:Array.from(v.n.split(' ')[0]).pop(); $('#svN').textContent=v.n; $('#svE').textContent=v.e||'' }
   $('#tkCode').textContent=r.code||'報手機核對'; $('#tkCode').style.letterSpacing=r.code?'':'2px'; $('#tkPhone').textContent=mask(S.cur);
   $('#tkAt').textContent=ymd(new Date(r.at)); $('#tkExp').textContent=ymd(new Date(r.exp));
   const b=$('#tkClose'); clearInterval(keepT); b.disabled=false; b.textContent='好的';
